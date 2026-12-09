@@ -1,0 +1,109 @@
+
+name: Healthcare Data Pipeline CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Validate Python syntax
+        run: |
+          python -m compileall -q app.py scripts
+
+      - name: Validate dashboard datasets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import pandas as pd
+          import json
+
+          metrics = [
+              "facility_metrics.csv",
+              "monthly_metrics.csv",
+              "national_metrics.csv",
+              "ownership_metrics.csv",
+              "provider_type_metrics.csv",
+              "state_metrics.csv",
+              "weekend_metrics.csv"
+          ]
+
+          validation = [
+              "gold_final_validation.csv",
+              "kpi_validation.csv",
+              "redshift_kpi_reconciliation.csv"
+          ]
+
+          for folder, files in [
+              ("metrics", metrics),
+              ("validation", validation)
+          ]:
+              for name in files:
+                  path = Path("dashboard_data") / folder / name
+                  assert path.is_file(), f"Missing file: {path}"
+                  df = pd.read_csv(path)
+                  assert not df.empty, f"Empty dataset: {path}"
+                  print(f"PASS: {path} ({len(df):,} rows)")
+
+          path = Path(
+              "dashboard_data/validation/warehouse_validation.json"
+          )
+          with path.open(encoding="utf-8") as f:
+              json.load(f)
+
+          print("PASS: Warehouse validation JSON")
+          PY
+
+      - name: Test Streamlit application
+        run: |
+          python - <<'PY'
+          from streamlit.testing.v1 import AppTest
+
+          app = AppTest.from_file(
+              "app.py",
+              default_timeout=120
+          ).run()
+
+          assert not app.exception, str(app.exception)
+
+          pages = [
+              "Executive Overview",
+              "State Performance",
+              "Facility Performance",
+              "Staffing Trends",
+              "Workforce Composition",
+              "Capacity and Occupancy",
+              "Data Quality"
+          ]
+
+          for page in pages:
+              app.sidebar.radio[0].set_value(page).run()
+              assert not app.exception, f"Failed: {page}: {app.exception}"
+              print(f"PASS: {page}")
+          PY
+
+      - name: CI validation completed
+        run: echo "Healthcare pipeline CI checks passed."
