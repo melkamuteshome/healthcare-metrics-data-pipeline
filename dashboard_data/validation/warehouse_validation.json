@@ -1,0 +1,52 @@
+[
+  {
+    "validation": "Negative resident census",
+    "violations": 0,
+    "status": "PASS"
+  },
+  {
+    "validation": "Duplicate date keys",
+    "violations": 0,
+    "status": "PASS"
+  },
+  {
+    "validation": "Missing provider identifiers",
+    "violations": 0,
+    "status": "PASS"
+  },
+  {
+    "validation": "Staffing hours reconciliation",
+    "violations": 0,
+    "status": "PASS"
+  },
+  {
+    "validation": "Duplicate provider-date records",
+    "violations": 0,
+    "status": "PASS"
+  },
+  {
+    "validation": "Missing date references",
+    "violations": 0,
+    "status": "PASS"
+  },
+  {
+    "validation": "Negative nursing hours",
+    "violations": 0,
+    "status": "PASS"
+  },
+  {
+    "validation": "Records outside Q2 2024",
+    "violations": 0,
+    "status": "PASS"
+  },
+  {
+    "validation": "Missing facility references",
+    "violations": 0,
+    "status": "PASS"
+  },
+  {
+    "validation": "Duplicate facility keys",
+    "violations": 0,
+    "status": "PASS"
+  }
+]

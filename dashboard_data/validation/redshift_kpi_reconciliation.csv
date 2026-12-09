@@ -1,0 +1,15 @@
+metric,python_baseline,redshift_actual,absolute_difference,status
+facility_count,14564.0,14564.0,0.0,PASS
+facility_days,1325324.0,1325324.0,0.0,PASS
+resident_days,110554155.0,110554155.0,0.0,PASS
+total_nursing_hours,410623403.86,410623403.86,0.0,PASS
+total_employee_hours,381719002.16,381719002.16,0.0,PASS
+total_contract_hours,28904401.700000003,28904401.699999996,7.450580596923828e-09,PASS
+hprd,3.71414562139252,3.7141456213925212,1.3322676295501878e-15,PASS
+contract_hours_pct,7.039151063550876,7.039151063550875,8.881784197001252e-16,PASS
+estimated_occupancy_pct,77.77181039655751,77.7718103965575,1.4210854715202004e-14,PASS
+capacity_coverage_pct,99.88327382587201,99.88327382587201,0.0,PASS
+zero_census_records,320.0,320.0,0.0,PASS
+zero_staffing_records,2522.0,2522.0,0.0,PASS
+high_hprd_records,53968.0,53968.0,0.0,PASS
+unmatched_provider_records,1547.0,1547.0,0.0,PASS

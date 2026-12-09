@@ -1,0 +1,27 @@
+validation_rule,status
+Fact row preservation,PASS
+National facility-day reconciliation,PASS
+National nursing hours reconciliation,PASS
+National resident days reconciliation,PASS
+National HPRD formula,PASS
+national_metrics: facility-day reconciliation,PASS
+national_metrics: nursing hours reconciliation,PASS
+national_metrics: contract percentage range,PASS
+state_metrics: facility-day reconciliation,PASS
+state_metrics: nursing hours reconciliation,PASS
+state_metrics: contract percentage range,PASS
+facility_metrics: facility-day reconciliation,PASS
+facility_metrics: nursing hours reconciliation,PASS
+facility_metrics: contract percentage range,PASS
+ownership_metrics: facility-day reconciliation,PASS
+ownership_metrics: nursing hours reconciliation,PASS
+ownership_metrics: contract percentage range,PASS
+provider_type_metrics: facility-day reconciliation,PASS
+provider_type_metrics: nursing hours reconciliation,PASS
+provider_type_metrics: contract percentage range,PASS
+monthly_metrics: facility-day reconciliation,PASS
+monthly_metrics: nursing hours reconciliation,PASS
+monthly_metrics: contract percentage range,PASS
+weekend_metrics: facility-day reconciliation,PASS
+weekend_metrics: nursing hours reconciliation,PASS
+weekend_metrics: contract percentage range,PASS
