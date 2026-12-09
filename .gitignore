@@ -1,0 +1,35 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Healthcare datasets
+data/raw/
+data/processed/
+15 supporting CSV files/
+*.csv
+*.parquet
+
+# Security and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+service_account.json
+*service-account*.json
+.aws/
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Temporary files
+*.log
+*.tmp
+.pytest_cache/
+
+# IDE and operating system
+.vscode/
+.DS_Store
+Thumbs.db
