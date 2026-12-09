@@ -15,10 +15,57 @@ This project analyzes nursing home staffing, workforce composition, facility cap
 - Streamlit and Plotly — Interactive dashboards
 - Git and GitHub — Version control
 
-### Data Architecture
-Google Drive → AWS Lambda → Amazon S3 Bronze → AWS Glue → Silver Layer → Amazon Redshift → Gold Metrics
 
-The Streamlit dashboard currently uses validated analytical CSV snapshots rather than a live Redshift connection.
+### Data Architecture
+
+```mermaid
+flowchart TD
+    A["Google Drive - Healthcare CSV Files"]
+    B["AWS Lambda - Data Ingestion"]
+    C["Amazon S3 - Bronze Layer"]
+    D["AWS Glue - PySpark ETL"]
+    E["Amazon S3 - Silver Layer"]
+    F["Amazon Redshift - Data Warehouse"]
+    G["Gold Layer - Analytical SQL Views"]
+    H["Validated Analytical CSV Snapshots"]
+    I["Streamlit Community Cloud"]
+
+    A --> B --> C --> D --> E --> F --> G
+    G --> H --> I
+
+    D --> Q["Data Quality and Validation"]
+
+    J["GitHub Repository"] --> K["GitHub Actions CI"]
+    J --> I
+
+    classDef source fill:#4285F4,color:#fff
+    classDef aws fill:#FF9900,color:#000
+    classDef bronze fill:#CD7F32,color:#fff
+    classDef silver fill:#C0C0C0,color:#000
+    classDef gold fill:#FFD700,color:#000
+    classDef dashboard fill:#FF4B4B,color:#fff
+    classDef devops fill:#24292e,color:#fff
+
+    class A source
+    class B,D,F aws
+    class C bronze
+    class E silver
+    class G,H gold
+    class I dashboard
+    class J,K devops
+```
+
+The pipeline follows a Medallion Architecture with Bronze,
+Silver, and Gold layers.
+
+The deployed Streamlit dashboard uses validated analytical
+CSV snapshots rather than a live Redshift connection.
+
+GitHub Actions provides automated continuous integration
+and application validation.
+
+**Live Dashboard:** [Healthcare Staffing Analytics](https://healthcare-staffing-analytics.streamlit.app)
+
 
 ### Key Business Results
 
