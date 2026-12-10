@@ -186,3 +186,144 @@ The dashboard uses validated analytical CSV snapshots
 rather than a live Amazon Redshift connection, allowing
 reproducible demonstrations without ongoing warehouse
 compute costs.
+
+## Business Conclusions
+
+The healthcare staffing analytics pipeline provides
+actionable insights into nursing home staffing,
+workforce composition, facility capacity, and
+operational performance.
+
+### Key Findings
+
+- The analysis covers 14,564 reporting facilities
+  and approximately 1.33 million facility-day records.
+
+- Nursing facilities recorded approximately 410.62
+  million nursing hours during the reporting period.
+
+- The overall staffing intensity was approximately
+  3.71 nursing hours per resident day.
+
+- Estimated occupancy was 77.77%, providing a
+  baseline for evaluating facility capacity utilization.
+
+- Contract staffing accounted for 7.04% of reported
+  nursing hours, providing insight into reliance
+  on external workforce resources.
+
+### Business Implications
+
+- Support workforce planning and staffing allocation.
+- Identify facilities requiring further staffing review.
+- Evaluate facility capacity utilization.
+- Monitor dependency on contract staffing.
+- Support facility-level and geographic benchmarking.
+- Enable evidence-based operational decision-making.
+
+These metrics provide descriptive operational insights
+and should not independently be interpreted as measures
+of regulatory compliance or quality of care.
+## Data Limitations
+
+- The analysis is based on Q2 2024 healthcare data
+  and does not represent current staffing conditions.
+
+- A single reporting quarter limits the ability to
+  evaluate long-term trends and seasonality.
+
+- Results depend on the completeness and accuracy
+  of the source healthcare datasets.
+
+- Estimated occupancy depends on reported resident
+  census and facility capacity information.
+
+- Staffing hours do not independently measure
+  clinical outcomes or quality of patient care.
+
+- Aggregate metrics may conceal differences between
+  individual facilities, geographic regions,
+  and staffing categories.
+
+- Contract staffing percentages do not directly
+  measure workforce costs or financial performance.
+
+- The analysis is descriptive and does not establish
+  causal relationships between staffing levels
+  and healthcare outcomes.
+
+- The deployed Streamlit dashboard uses validated
+  analytical CSV snapshots rather than a live
+  Amazon Redshift connection.
+
+  ## Technology Selection and Justification
+
+### Google Drive
+Selected as the source storage platform because it
+provides centralized access to healthcare CSV datasets
+and supports programmatic file retrieval.
+
+### AWS Lambda
+Selected for incremental data ingestion because it
+provides serverless execution without requiring
+dedicated server infrastructure.
+
+### Amazon S3
+Selected as the data lake storage platform because
+of its scalability, durability, cost efficiency,
+and integration with AWS analytics services.
+
+### AWS Glue
+Selected as a managed ETL service to reduce
+infrastructure administration and support
+distributed data transformation.
+
+### PySpark
+Selected to support scalable data cleansing,
+transformation, aggregation, and distributed
+processing of large healthcare datasets.
+
+### Python
+Selected for pipeline development, automation,
+data validation, and integration with cloud services.
+
+### Pandas
+Selected for data profiling, exploratory analysis,
+data quality assessment, and analytical validation.
+
+### Amazon Redshift
+Selected as the analytical data warehouse because
+its columnar storage and massively parallel
+processing architecture support analytical workloads.
+
+### SQL
+Selected for dimensional modeling, relational
+transformations, business rule validation,
+aggregation, and healthcare KPI calculations.
+
+### Streamlit
+Selected to rapidly develop interactive analytical
+dashboards using Python without requiring a
+separate frontend development framework.
+
+### Plotly
+Selected to provide interactive visualizations
+that support filtering, exploration, and
+interpretation of healthcare performance metrics.
+
+### Git and GitHub
+Selected for source code version control,
+documentation, reproducibility, and collaboration.
+
+### GitHub Actions
+Selected to automate continuous integration
+and application validation, improving code
+reliability and maintainability.
+
+### Medallion Architecture
+Selected to separate raw, validated, and
+business-ready data into Bronze, Silver,
+and Gold layers.
+
+This architecture improves data quality,
+traceability, maintainability, and scalability.
