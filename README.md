@@ -20,98 +20,31 @@
 
 ## Project Overview
 
-An end-to-end cloud data engineering and business intelligence platform that transforms healthcare staffing data into structured analytical datasets for workforce planning, facility performance assessment, and capacity utilization analysis.
+How did nursing hours compare with resident demand across **14,564 nursing homes** in Q2 2024? This AWS pipeline brings staffing, resident census, and capacity data together at the facility-day level. Each record represents one facility on one reporting date.
 
-The pipeline integrates AWS Lambda, Amazon S3, AWS Glue, PySpark, Amazon Redshift, and SQL to automate data ingestion, distributed processing, dimensional modeling, data quality validation, and analytical reporting.
-
-Using Q2 2024 nursing home staffing data, the platform processes over **1.32 million facility-day records across 14,564 healthcare facilities**, supporting interactive analysis of staffing intensity, workforce composition, resident demand, and estimated occupancy.
-
-The solution incorporates Medallion Architecture, automated validation, continuous integration, and cost-efficient dashboard deployment through validated analytical snapshots.
-
----
+AWS Lambda ingests source files, AWS Glue and PySpark transform the data, and Amazon Redshift computes staffing and occupancy metrics. The seven-page Streamlit dashboard reads validated CSV snapshots so visitors can explore the results without a running warehouse.
 
 ## Key Project Metrics
 
-| Metric | Result |
+| Metric | Q2 2024 result |
 |---|---:|
-| Reporting Period | Q2 2024 |
-| Reporting Facilities | 14,564 |
-| Facility-Day Records | 1,325,324 |
-| Total Resident Days | 110,554,155 |
-| Total Nursing Hours | 410,623,404 |
-| Nursing Hours per Resident Day | 3.71 |
-| Contract Staffing Share | 7.04% |
-| Estimated Occupancy | 77.77% |
-| Capacity Data Coverage | 99.88% |
-| Data Validation Checks | 58/58 Passed |
-| Interactive Dashboard Pages | 7 |
-| Medallion Architecture Layers | 3 |
+| Reporting facilities | 14,564 |
+| Facility-day records | 1,325,324 |
+| Resident days | 110,554,155 |
+| Nursing hours | 410,623,403.86 |
+| Nursing hours per resident day | 3.71 |
+| Contract share of nursing hours | 7.04% |
+| Reported weekend staffing reduction | 16.65% |
+| Estimated occupancy | 77.77% |
+| Capacity data coverage | 99.88% |
+| Validation checks passed | 58 of 58 |
 
----
+## Business Questions
 
-## Business Problem
-
-Healthcare organizations require consistent and reliable information
-to evaluate workforce availability, staffing intensity, facility
-capacity, and operational performance.
-
-Large-volume healthcare staffing datasets introduce several
-analytical and engineering challenges.
-
-- Fragmented staffing, resident, and facility information.
-- Inconsistent data structures and reporting granularity.
-- Limited visibility into workforce composition and staffing patterns.
-- Difficulty comparing operational performance across facilities and states.
-- Complex relationships between staffing hours, resident demand, and facility capacity.
-- Data quality issues that can affect analytical accuracy.
-- Infrastructure costs associated with continuous analytical warehouse availability.
-
-A centralized data engineering platform integrates these datasets
-and establishes consistent business metrics for operational analysis
-and workforce planning.
-
----
-
-## Project Objectives
-
-- Design and implement an end-to-end cloud-based data engineering pipeline.
-- Automate incremental ingestion of healthcare staffing datasets.
-- Implement Bronze, Silver, and Gold data processing layers.
-- Perform distributed data transformation using AWS Glue and PySpark.
-- Develop dimensional data models in Amazon Redshift.
-- Establish automated data quality controls and KPI reconciliation.
-- Analyze staffing intensity, workforce composition, and staffing trends.
-- Evaluate facility capacity utilization and estimated occupancy.
-- Enable state-level and facility-level performance comparisons.
-- Deliver interactive business intelligence dashboards.
-- Implement continuous integration using GitHub Actions.
-- Reduce dashboard infrastructure requirements through validated analytical snapshots.
-
----
-
-## Technology Stack
-
-| Category | Technology | Engineering Application |
-|---|---|---|
-| Programming | Python | Data processing, automation, and validation |
-| Query Language | SQL | Dimensional modeling and KPI development |
-| Source Storage | Google Drive | Healthcare source file storage |
-| Data Ingestion | AWS Lambda | Incremental data extraction |
-| Data Lake | Amazon S3 | Raw and processed data storage |
-| Distributed Processing | Apache Spark, PySpark | Large-scale data transformation |
-| ETL | AWS Glue | Managed distributed ETL execution |
-| Data Warehousing | Amazon Redshift | Dimensional models and analytical views |
-| Data Architecture | Medallion Architecture | Bronze, Silver, and Gold processing layers |
-| Data Modeling | Star Schema | Fact and dimension table organization |
-| Data Analysis | Pandas | Data profiling and analytical validation |
-| Data Quality | Python, SQL | Business rules, reconciliation, and integrity checks |
-| Business Intelligence | Streamlit | Interactive analytical dashboards |
-| Visualization | Plotly | Interactive charts and performance indicators |
-| Version Control | Git, GitHub | Source code management |
-| Continuous Integration | GitHub Actions | Automated application and code validation |
-
----
-
+- How does staffing intensity vary across facilities and states after accounting for resident days?
+- Which facilities rely most heavily on contract nursing hours?
+- Where do weekend staffing patterns warrant closer review?
+- How complete are the capacity records behind occupancy estimates?
 
 ## Data Architecture
 
@@ -129,9 +62,7 @@ flowchart TD
 
     A --> B --> C --> D --> E --> F --> G
     G --> H --> I
-
     D --> Q["Data Quality and Validation"]
-
     J["GitHub Repository"] --> K["GitHub Actions CI"]
     J --> I
 
@@ -152,275 +83,137 @@ flowchart TD
     class J,K devops
 ```
 
-The pipeline follows a Medallion Architecture with Bronze,
-Silver, and Gold layers.
+## Pipeline Design & Technology Stack
 
-The deployed Streamlit dashboard uses validated analytical
-CSV snapshots rather than a live Redshift connection.
+| Stage | Tools | Design decision |
+|---|---|---|
+| Ingestion | Google Drive, AWS Lambda | Retrieve CSV files incrementally without maintaining an ingestion server. |
+| Bronze | Amazon S3 | Retain source files separately so transformed records can be traced back to the inputs. |
+| Silver | AWS Glue, PySpark, S3 | Clean and standardize records before loading the warehouse. |
+| Warehouse | Amazon Redshift, SQL | Organize measures and dimensions for comparisons across dates and facilities. |
+| Gold | Redshift SQL views | Centralize KPI calculations so multiple dashboard pages use consistent definitions. |
+| Validation | Python, Pandas, SQL | Profile inputs and reconcile warehouse aggregates with reported metrics. |
+| Reporting | Streamlit, Plotly | Serve validated snapshots independently of warehouse uptime. New data requires a snapshot refresh. |
+| Continuous integration | Git, GitHub Actions | Run automated application checks when the workflow is triggered. |
 
-GitHub Actions provides automated continuous integration
-and application validation.
+## Data Quality & KPI Reconciliation
 
-**Live Dashboard:** [Healthcare Staffing Analytics](https://healthcare-staffing-analytics.streamlit.app)
-
-
-### Key Business Results
-
-| Metric | Result |
+| Validation stage | Checks passed |
 |---|---:|
-| Reporting facilities | 14,564 |
-| Facility-day records | 1,325,324 |
-| Resident days | 110,554,155 |
-| Total nursing hours | 410,623,403.86 |
-| Hours per resident day | 3.7141 |
-| Estimated occupancy | 77.77% |
-| Contract staffing | 7.04% |
-| Weekend staffing reduction | 16.65% |
-| Capacity coverage | 99.88% |
+| Warehouse validation | 10 of 10 |
+| Gold-layer validation | 8 of 8 |
+| Redshift KPI reconciliation | 14 of 14 |
+| Business KPI validation | 26 of 26 |
+| **Total** | **58 of 58** |
 
-### Data Validation
-- Warehouse validation: 10/10 passed
-- Gold-layer validation: 8/8 passed
-- Redshift KPI reconciliation: 14/14 passed
-- Business KPI validation: 26/26 passed
+**Staffing intensity.** Dividing total nursing hours by total resident days gives 3.71 nursing hours per resident day. This calculation weights facilities by resident days, so a small facility and a large one contribute in proportion to their resident populations.
 
-**Total: 58/58 validation checks passed.**
+**Workforce mix.** Contract staff supplied 7.04% of reported nursing hours. This measures hours worked. Estimating contract labor costs would also require pay rates.
 
-### Dashboard Pages
-1. Executive Overview
-2. State Performance
-3. Facility Performance
-4. Staffing Trends
-5. Workforce Composition
-6. Capacity and Occupancy
-7. Data Quality
+**Capacity.** Read the occupancy estimate alongside capacity coverage. When comparing individual facilities, check the underlying census and capacity records before interpreting differences.
 
-### Running the Dashboard
-
-Install dependencies from the project root:
-
-`python -m pip install -r requirements.txt`
-
-Ensure the processed analytical CSV files and validation reports are available.
-
-Launch the application:
-
-`python -m streamlit run app.py`
-
-### Documentation
-The docs directory contains the architecture diagram, solution design, technology selection, data quality assessment, and data dictionary.
-
-### Security
-Credentials and sensitive configuration files must not be committed to GitHub.
-
-### Author
-Melkamu Mengistnew Teshome
 ## Dashboard Showcase
 
-The interactive Healthcare Staffing Analytics dashboard
-provides seven analytical views based on Q2 2024
-nursing home staffing data.
+[Explore the interactive dashboard](https://healthcare-staffing-analytics.streamlit.app/) or expand a page below to preview it.
 
-### Key Business Results
 
-| Metric | Result |
-|---|---:|
-| Reporting facilities | 14,564 |
-| Total nursing hours | 410,623,404 |
-| Resident days | 110,554,155 |
-| Hours per resident day (HPRD) | 3.7141 |
-| Estimated occupancy | 77.77% |
-| Contract staffing | 7.04% |
-| Weekend staffing reduction | 16.65% |
-| Data validation checks passed | 58/58 |
+<details>
+<summary>1. Executive Overview</summary>
 
-### 1. Executive Overview
+Review national staffing and occupancy indicators.
 
-National-level staffing and operational KPIs.
+![Executive Overview dashboard](docs/dashboard/01_executive_overview.png)
 
-![Executive Overview](docs/dashboard/01_executive_overview.png)
+</details>
 
-### 2. State Performance
+<details>
+<summary>2. State Performance</summary>
 
-Comparative analysis of staffing performance across states.
+Compare staffing intensity across states.
 
-![State Performance](docs/dashboard/02_state_performance.png)
+![State Performance dashboard](docs/dashboard/02_state_performance.png)
 
-### 3. Facility Performance
+</details>
 
-Facility-level staffing metrics, rankings, and filtering.
+<details>
+<summary>3. Facility Performance</summary>
 
-![Facility Performance](docs/dashboard/03_facility_performance.png)
+Filter facilities and compare their staffing metrics.
 
-### 4. Staffing Trends
+![Facility Performance dashboard](docs/dashboard/03_facility_performance.png)
 
-Temporal analysis of nursing workforce and staffing patterns.
+</details>
 
-![Staffing Trends](docs/dashboard/04_staffing_trends.png)
+<details>
+<summary>4. Staffing Trends</summary>
 
-### 5. Workforce Composition
+Examine changes in nursing hours over the quarter.
 
-Analysis of employee and contract nursing workforce.
+![Staffing Trends dashboard](docs/dashboard/04_staffing_trends.png)
 
-![Workforce Composition](docs/dashboard/05_workforce_composition.png)
+</details>
 
-### 6. Capacity and Occupancy
+<details>
+<summary>5. Workforce Composition</summary>
 
-Facility utilization, occupancy, and capacity indicators.
+Compare employee and contract hours.
 
-![Capacity and Occupancy](docs/dashboard/06_capacity_and_occupancy.png)
+![Workforce Composition dashboard](docs/dashboard/05_workforce_composition.png)
 
-### 7. Data Quality
+</details>
 
-Data quality indicators, warehouse validation,
-and KPI reconciliation results.
+<details>
+<summary>6. Capacity and Occupancy</summary>
 
-![Data Quality](docs/dashboard/07_data_quality.png)
+Review facility capacity and estimated occupancy.
 
-### Dashboard Data Source
+![Capacity and Occupancy dashboard](docs/dashboard/06_capacity_and_occupancy.png)
 
-The dashboard uses validated analytical CSV snapshots
-rather than a live Amazon Redshift connection, allowing
-reproducible demonstrations without ongoing warehouse
-compute costs.
+</details>
 
-## Business Conclusions
+<details>
+<summary>7. Data Quality</summary>
 
-The healthcare staffing analytics pipeline provides
-actionable insights into nursing home staffing,
-workforce composition, facility capacity, and
-operational performance.
+Inspect warehouse checks and KPI reconciliation results.
 
-### Key Findings
+![Data Quality dashboard](docs/dashboard/07_data_quality.png)
 
-- The analysis covers 14,564 reporting facilities
-  and approximately 1.33 million facility-day records.
+</details>
 
-- Nursing facilities recorded approximately 410.62
-  million nursing hours during the reporting period.
+## Interpretation & Limitations
 
-- The overall staffing intensity was approximately
-  3.71 nursing hours per resident day.
+The reported weekend staffing reduction of 16.65% gives workforce planners a starting point for reviewing schedules against resident demand. Facility-level comparisons can help determine whether the pattern is widespread or concentrated in specific locations.
 
-- Estimated occupancy was 77.77%, providing a
-  baseline for evaluating facility capacity utilization.
+The data covers one quarter. It cannot establish long-term seasonality, current staffing conditions, or causal effects on clinical outcomes. Aggregate staffing figures alone cannot determine regulatory compliance or quality of care.
 
-- Contract staffing accounted for 7.04% of reported
-  nursing hours, providing insight into reliance
-  on external workforce resources.
+## Repository Guide
 
-### Business Implications
+- [Redshift SQL](sql/redshift/) — warehouse and analytical SQL
+- [Scripts](scripts/) — pipeline and supporting scripts
+- [Dashboard data](dashboard_data/) — analytical snapshots
+- [Documentation](docs/) — solution design, architecture, data dictionary, and quality assessment
+- [GitHub Actions](.github/workflows/) — continuous integration workflows
 
-- Support workforce planning and staffing allocation.
-- Identify facilities requiring further staffing review.
-- Evaluate facility capacity utilization.
-- Monitor dependency on contract staffing.
-- Support facility-level and geographic benchmarking.
-- Enable evidence-based operational decision-making.
+## Run the Dashboard Locally
 
-These metrics provide descriptive operational insights
-and should not independently be interpreted as measures
-of regulatory compliance or quality of care.
-## Data Limitations
+From the repository root, confirm that the processed CSV snapshots and validation reports are available. Then run these commands in PowerShell.
 
-- The analysis is based on Q2 2024 healthcare data
-  and does not represent current staffing conditions.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
 
-- A single reporting quarter limits the ability to
-  evaluate long-term trends and seasonality.
+These commands start the dashboard using existing data. Refreshing the source data and rebuilding the warehouse are separate operations.
 
-- Results depend on the completeness and accuracy
-  of the source healthcare datasets.
+## Security
 
-- Estimated occupancy depends on reported resident
-  census and facility capacity information.
+Keep AWS credentials, Google Drive credentials, and sensitive configuration files out of version control. Review exported snapshots and screenshots before publishing them.
 
-- Staffing hours do not independently measure
-  clinical outcomes or quality of patient care.
+## Author
 
-- Aggregate metrics may conceal differences between
-  individual facilities, geographic regions,
-  and staffing categories.
+**Melkamu Teshome**
 
-- Contract staffing percentages do not directly
-  measure workforce costs or financial performance.
+Data Engineer | Cloud Data Platforms | Analytics Engineering
 
-- The analysis is descriptive and does not establish
-  causal relationships between staffing levels
-  and healthcare outcomes.
-
-- The deployed Streamlit dashboard uses validated
-  analytical CSV snapshots rather than a live
-  Amazon Redshift connection.
-
-  ## Technology Selection and Justification
-
-### Google Drive
-Selected as the source storage platform because it
-provides centralized access to healthcare CSV datasets
-and supports programmatic file retrieval.
-
-### AWS Lambda
-Selected for incremental data ingestion because it
-provides serverless execution without requiring
-dedicated server infrastructure.
-
-### Amazon S3
-Selected as the data lake storage platform because
-of its scalability, durability, cost efficiency,
-and integration with AWS analytics services.
-
-### AWS Glue
-Selected as a managed ETL service to reduce
-infrastructure administration and support
-distributed data transformation.
-
-### PySpark
-Selected to support scalable data cleansing,
-transformation, aggregation, and distributed
-processing of large healthcare datasets.
-
-### Python
-Selected for pipeline development, automation,
-data validation, and integration with cloud services.
-
-### Pandas
-Selected for data profiling, exploratory analysis,
-data quality assessment, and analytical validation.
-
-### Amazon Redshift
-Selected as the analytical data warehouse because
-its columnar storage and massively parallel
-processing architecture support analytical workloads.
-
-### SQL
-Selected for dimensional modeling, relational
-transformations, business rule validation,
-aggregation, and healthcare KPI calculations.
-
-### Streamlit
-Selected to rapidly develop interactive analytical
-dashboards using Python without requiring a
-separate frontend development framework.
-
-### Plotly
-Selected to provide interactive visualizations
-that support filtering, exploration, and
-interpretation of healthcare performance metrics.
-
-### Git and GitHub
-Selected for source code version control,
-documentation, reproducibility, and collaboration.
-
-### GitHub Actions
-Selected to automate continuous integration
-and application validation, improving code
-reliability and maintainability.
-
-### Medallion Architecture
-Selected to separate raw, validated, and
-business-ready data into Bronze, Silver,
-and Gold layers.
-
-This architecture improves data quality,
-traceability, maintainability, and scalability.
+[GitHub Profile](https://github.com/melkamuteshome)
