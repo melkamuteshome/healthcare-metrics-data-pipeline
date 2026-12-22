@@ -20,10 +20,13 @@
 
 ## Project Overview
 
-How did nursing hours compare with resident demand across **14,564 nursing homes** in Q2 2024? This AWS pipeline brings staffing, resident census, and capacity data together at the facility-day level. Each record represents one facility on one reporting date.
+An end-to-end AWS data engineering pipeline that processes **1.33 million facility-day records** across **14,564 nursing homes** to analyze staffing levels, workforce composition, facility capacity, and estimated occupancy for Q2 2024.
 
-AWS Lambda ingests source files, AWS Glue and PySpark transform the data, and Amazon Redshift computes staffing and occupancy metrics. The seven-page Streamlit dashboard reads validated CSV snapshots so visitors can explore the results without a running warehouse.
+The pipeline integrates AWS Lambda for incremental data ingestion, Amazon S3 for data lake storage, AWS Glue and PySpark for distributed data transformation, and Amazon Redshift for dimensional modeling and analytical reporting.
 
+Data quality is verified through **58 successful validation checks**, including source-to-target reconciliation and business rule validation.
+
+A seven-page interactive Streamlit dashboard delivers healthcare workforce analytics using validated analytical snapshots, reducing dependency on active data warehouse infrastructure and supporting cost-efficient dashboard hosting.
 ## Key Project Metrics
 
 | Metric | Q2 2024 result |
