@@ -1,6 +1,11 @@
 # Healthcare Staffing Analytics
 ## End-to-End Data Engineering Project
-
+![AWS](https://img.shields.io/badge/AWS-Cloud-FF9900)
+![Lambda](https://img.shields.io/badge/Lambda-Ingestion-FF9900)
+![Glue](https://img.shields.io/badge/AWS_Glue-ETL-8C4FFF)
+![PySpark](https://img.shields.io/badge/PySpark-Processing-E25A1C)
+![Redshift](https://img.shields.io/badge/Redshift-Data_Warehouse-4053D6)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B)
 ### Project Overview
 This project analyzes nursing home staffing, workforce composition, facility capacity, and estimated occupancy using Q2 2024 healthcare staffing data.
 
