@@ -1,27 +1,119 @@
-# Healthcare Staffing Analytics
-## End-to-End Data Engineering Project
+# Healthcare Staffing Analytics — End-to-End Cloud Data Engineering Pipeline
+
 ![AWS](https://img.shields.io/badge/AWS-Cloud-FF9900)
 ![Lambda](https://img.shields.io/badge/Lambda-Ingestion-FF9900)
 ![Glue](https://img.shields.io/badge/AWS_Glue-ETL-8C4FFF)
 ![PySpark](https://img.shields.io/badge/PySpark-Processing-E25A1C)
 ![Redshift](https://img.shields.io/badge/Redshift-Data_Warehouse-4053D6)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B)
-### Project Overview
-This project analyzes nursing home staffing, workforce composition, facility capacity, and estimated occupancy using Q2 2024 healthcare staffing data.
 
-### Technology Stack
-- Google Drive — Source data storage
-- AWS Lambda — Incremental data ingestion
-- Amazon S3 — Data lake storage
-- AWS Glue and PySpark — Data transformation
-- Amazon Redshift — Analytical data warehouse
-- Python and Pandas — Data analysis and validation
-- SQL — Dimensional modeling and business metrics
-- Streamlit and Plotly — Interactive dashboards
-- Git and GitHub — Version control
+![Validation](https://img.shields.io/badge/Validation-58%2F58_Passed-success)
+![Records](https://img.shields.io/badge/Records-1.32M%2B-blue)
+![Facilities](https://img.shields.io/badge/Facilities-14%2C564-00897B)
+![CI](https://img.shields.io/badge/GitHub_Actions-CI-2088FF)
+
+## Live Interactive Dashboard
+
+[![Streamlit Dashboard](https://img.shields.io/badge/Streamlit-Launch_Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://healthcare-staffing-analytics.streamlit.app/)
+
+---
+
+## Project Overview
+
+An end-to-end cloud data engineering and business intelligence platform that transforms healthcare staffing data into structured analytical datasets for workforce planning, facility performance assessment, and capacity utilization analysis.
+
+The pipeline integrates AWS Lambda, Amazon S3, AWS Glue, PySpark, Amazon Redshift, and SQL to automate data ingestion, distributed processing, dimensional modeling, data quality validation, and analytical reporting.
+
+Using Q2 2024 nursing home staffing data, the platform processes over **1.32 million facility-day records across 14,564 healthcare facilities**, supporting interactive analysis of staffing intensity, workforce composition, resident demand, and estimated occupancy.
+
+The solution incorporates Medallion Architecture, automated validation, continuous integration, and cost-efficient dashboard deployment through validated analytical snapshots.
+
+---
+
+## Key Project Metrics
+
+| Metric | Result |
+|---|---:|
+| Reporting Period | Q2 2024 |
+| Reporting Facilities | 14,564 |
+| Facility-Day Records | 1,325,324 |
+| Total Resident Days | 110,554,155 |
+| Total Nursing Hours | 410,623,404 |
+| Nursing Hours per Resident Day | 3.71 |
+| Contract Staffing Share | 7.04% |
+| Estimated Occupancy | 77.77% |
+| Capacity Data Coverage | 99.88% |
+| Data Validation Checks | 58/58 Passed |
+| Interactive Dashboard Pages | 7 |
+| Medallion Architecture Layers | 3 |
+
+---
+
+## Business Problem
+
+Healthcare organizations require consistent and reliable information
+to evaluate workforce availability, staffing intensity, facility
+capacity, and operational performance.
+
+Large-volume healthcare staffing datasets introduce several
+analytical and engineering challenges.
+
+- Fragmented staffing, resident, and facility information.
+- Inconsistent data structures and reporting granularity.
+- Limited visibility into workforce composition and staffing patterns.
+- Difficulty comparing operational performance across facilities and states.
+- Complex relationships between staffing hours, resident demand, and facility capacity.
+- Data quality issues that can affect analytical accuracy.
+- Infrastructure costs associated with continuous analytical warehouse availability.
+
+A centralized data engineering platform integrates these datasets
+and establishes consistent business metrics for operational analysis
+and workforce planning.
+
+---
+
+## Project Objectives
+
+- Design and implement an end-to-end cloud-based data engineering pipeline.
+- Automate incremental ingestion of healthcare staffing datasets.
+- Implement Bronze, Silver, and Gold data processing layers.
+- Perform distributed data transformation using AWS Glue and PySpark.
+- Develop dimensional data models in Amazon Redshift.
+- Establish automated data quality controls and KPI reconciliation.
+- Analyze staffing intensity, workforce composition, and staffing trends.
+- Evaluate facility capacity utilization and estimated occupancy.
+- Enable state-level and facility-level performance comparisons.
+- Deliver interactive business intelligence dashboards.
+- Implement continuous integration using GitHub Actions.
+- Reduce dashboard infrastructure requirements through validated analytical snapshots.
+
+---
+
+## Technology Stack
+
+| Category | Technology | Engineering Application |
+|---|---|---|
+| Programming | Python | Data processing, automation, and validation |
+| Query Language | SQL | Dimensional modeling and KPI development |
+| Source Storage | Google Drive | Healthcare source file storage |
+| Data Ingestion | AWS Lambda | Incremental data extraction |
+| Data Lake | Amazon S3 | Raw and processed data storage |
+| Distributed Processing | Apache Spark, PySpark | Large-scale data transformation |
+| ETL | AWS Glue | Managed distributed ETL execution |
+| Data Warehousing | Amazon Redshift | Dimensional models and analytical views |
+| Data Architecture | Medallion Architecture | Bronze, Silver, and Gold processing layers |
+| Data Modeling | Star Schema | Fact and dimension table organization |
+| Data Analysis | Pandas | Data profiling and analytical validation |
+| Data Quality | Python, SQL | Business rules, reconciliation, and integrity checks |
+| Business Intelligence | Streamlit | Interactive analytical dashboards |
+| Visualization | Plotly | Interactive charts and performance indicators |
+| Version Control | Git, GitHub | Source code management |
+| Continuous Integration | GitHub Actions | Automated application and code validation |
+
+---
 
 
-### Data Architecture
+## Data Architecture
 
 ```mermaid
 flowchart TD
